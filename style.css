@@ -987,6 +987,18 @@ html, body {
   flex-direction: column;
 }
 
+.hud-stat {
+  min-width: 64px;
+  background: linear-gradient(180deg, rgba(47,86,75,0.92), rgba(23,48,43,0.86));
+  box-shadow: 0 6px 20px rgba(16,37,32,0.2), inset 0 1px rgba(255,255,255,0.1);
+}
+
+.hud-stat .hud-value {
+  color: #fff1b8;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.04em;
+}
+
 .hud-label {
   font-size: 0.62rem;
   font-weight: 800;
