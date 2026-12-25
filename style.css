@@ -1021,17 +1021,22 @@ html, body {
 
 .progress-track {
   width: 100%;
-  height: 7px;
+  height: 9px;
   background: rgba(243, 238, 217, 0.2);
   border-radius: var(--radius-pill);
   overflow: hidden;
+  border: 1px solid rgba(255,255,255,0.16);
+  box-shadow: inset 0 2px 5px rgba(18, 45, 38, 0.24);
 }
 
 .progress-fill {
   width: 0%;
   height: 100%;
-  background: linear-gradient(90deg, #81c197, #e5bc69);
+  background:
+    repeating-linear-gradient(90deg, transparent 0 18px, rgba(20,62,50,0.24) 18px 20px),
+    linear-gradient(90deg, #61b88a, #f0cf72);
   border-radius: var(--radius-pill);
+  box-shadow: 0 0 12px rgba(240,207,114,0.42);
   transition: width 0.18s ease-out;
 }
 
