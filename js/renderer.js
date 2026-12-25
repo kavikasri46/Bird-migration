@@ -928,6 +928,10 @@
         ctx.arc(h.x, h.y, h.warningRadius, 0, Math.PI * 2);
         ctx.stroke();
         ctx.setLineDash([]);
+        ctx.fillStyle = nearFlock ? 'rgba(255, 96, 86, 0.12)' : 'rgba(240, 140, 60, 0.06)';
+        ctx.beginPath();
+        ctx.arc(h.x, h.y, h.warningRadius * (0.96 + 0.04 * Math.sin(time * 3 + h.x)), 0, Math.PI * 2);
+        ctx.fill();
 
         // Inner hazard danger zone
         const dangerGrad = ctx.createRadialGradient(h.x, h.y, 10, h.x, h.y, h.radius);
