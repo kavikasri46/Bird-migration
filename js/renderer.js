@@ -318,6 +318,19 @@
         this._drawCloud(ctx, c.x, c.y, c.scale, isDusk ? 0.38 : c.alpha, isDusk ? '#ffd7c2' : '#ffffff');
       }
 
+      // Atmospheric motes add depth while remaining sparse around flight paths.
+      ctx.fillStyle = 'rgba(255, 247, 210, 0.38)';
+      for (let i = 0; i < 24; i++) {
+        const px = (i * 157 + time * (5 + i % 3)) % WORLD_W;
+        const py = 95 + (i * 61) % 300;
+        const pulse = 0.35 + 0.65 * (0.5 + 0.5 * Math.sin(time * 1.7 + i));
+        ctx.globalAlpha = pulse;
+        ctx.beginPath();
+        ctx.arc(px, py, i % 4 === 0 ? 1.8 : 1.1, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      ctx.globalAlpha = 1;
+
       if (isForest) {
         this._drawForestEnvironment(ctx, time);
         return;
