@@ -1186,6 +1186,11 @@
         ctx.beginPath();
         ctx.ellipse(-1, 0, 25, 16, 0, 0, Math.PI * 2);
         ctx.fill();
+        ctx.strokeStyle = 'rgba(255, 241, 190, 0.42)';
+        ctx.lineWidth = 1;
+        ctx.beginPath();
+        ctx.arc(-1, 0, 21 + 2 * Math.sin(wingPhase * 0.35), 0, Math.PI * 2);
+        ctx.stroke();
       }
 
       const drawWing = (side, span, length, color, detail, shape) => {
