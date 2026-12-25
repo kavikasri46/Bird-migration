@@ -24,6 +24,7 @@
       this.bgmStep = 0;
       this.bgmNextTime = 0;
       this.musicPlaying = false;
+      this.audioProfile = 'nature';
     }
 
     applySettings(settings) {
@@ -37,6 +38,11 @@
         this.musicGain.gain.setTargetAtTime(this.musicEnabled && this.musicPlaying ? this.musicVolume * 0.35 : 0, now, 0.08);
         this.sfxGain.gain.setTargetAtTime(this.sfxEnabled ? this.sfxVolume * 0.55 : 0, now, 0.05);
       }
+    }
+
+    setAudioProfile(profile = 'nature') {
+      const supported = ['nature', 'coastal', 'forest', 'mountain'];
+      this.audioProfile = supported.includes(profile) ? profile : 'nature';
     }
 
     unlock() {
