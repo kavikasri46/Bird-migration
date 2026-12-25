@@ -265,6 +265,15 @@
       ctx.fillStyle = skyGrad;
       ctx.fillRect(0, 0, WORLD_W, WORLD_H);
 
+      // Phase 05: broad atmospheric colour bands give every route a redesigned,
+      // cinematic sky without obscuring gameplay landmarks.
+      const atmosphere = ctx.createLinearGradient(0, 0, WORLD_W, WORLD_H);
+      atmosphere.addColorStop(0, 'rgba(255,255,255,0.13)');
+      atmosphere.addColorStop(0.48, 'rgba(255,255,255,0)');
+      atmosphere.addColorStop(1, isCoast ? 'rgba(255,190,130,0.16)' : 'rgba(88,150,170,0.12)');
+      ctx.fillStyle = atmosphere;
+      ctx.fillRect(0, 0, WORLD_W, WORLD_H);
+
       // Sun / Sunset Glow
       const sunX = isCoast ? 985 : (isDusk ? 1000 : 245);
       const sunY = isCoast ? 278 : (isDusk ? 330 : 150);
