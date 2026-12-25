@@ -201,8 +201,9 @@
         if (bird === leader) continue;
 
         // Target formation slot behind leader
-        const targetX = leader.x - lCos * bird.slotBack - lSin * bird.slotSide;
-        const targetY = leader.y - lSin * bird.slotBack + lCos * bird.slotSide;
+        const formationPulse = Math.sin(performance.now() * 0.002 + bird.id * 0.9) * 1.8;
+        const targetX = leader.x - lCos * (bird.slotBack + formationPulse) - lSin * bird.slotSide;
+        const targetY = leader.y - lSin * (bird.slotBack + formationPulse) + lCos * bird.slotSide;
 
         let steerX = (targetX - bird.x) * 3.2 + leader.vx * 0.72;
         let steerY = (targetY - bird.y) * 3.2 + leader.vy * 0.72;
