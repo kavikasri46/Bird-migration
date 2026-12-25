@@ -465,6 +465,17 @@
     }
 
     _drawForestEnvironment(ctx, time) {
+      // Tropical canopy accents: hanging vines and warm shafts of sunlight.
+      ctx.strokeStyle = 'rgba(38, 91, 54, 0.62)';
+      ctx.lineWidth = 3;
+      for (let i = 0; i < 9; i++) {
+        const x = 70 + i * 155;
+        const sway = Math.sin(time * 0.8 + i) * 7;
+        ctx.beginPath();
+        ctx.moveTo(x, 0);
+        ctx.bezierCurveTo(x + sway, 65, x - 18 + sway, 118, x + 10 + sway, 168 + (i % 3) * 18);
+        ctx.stroke();
+      }
       const mist = ctx.createLinearGradient(0, 360, 0, 555);
       mist.addColorStop(0, 'rgba(230, 238, 216, 0)');
       mist.addColorStop(0.55, 'rgba(223, 236, 205, 0.38)');
