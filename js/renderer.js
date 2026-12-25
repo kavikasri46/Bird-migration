@@ -297,6 +297,22 @@
       ctx.arc(sunX, sunY, isCoast ? 50 : (isDusk ? 38 : 32), 0, Math.PI * 2);
       ctx.fill();
 
+      if (isCoast || isDusk) {
+        ctx.save();
+        ctx.globalCompositeOperation = 'screen';
+        ctx.globalAlpha = 0.12 + 0.05 * Math.sin(time);
+        ctx.fillStyle = '#ffd89b';
+        for (let i = -3; i <= 3; i++) {
+          ctx.beginPath();
+          ctx.moveTo(sunX - 18, sunY);
+          ctx.lineTo(sunX + i * 58 - 20, WORLD_H);
+          ctx.lineTo(sunX + i * 58 + 20, WORLD_H);
+          ctx.closePath();
+          ctx.fill();
+        }
+        ctx.restore();
+      }
+
       // Soft Drifting Clouds
       for (const c of this.clouds) {
         this._drawCloud(ctx, c.x, c.y, c.scale, isDusk ? 0.38 : c.alpha, isDusk ? '#ffd7c2' : '#ffffff');
