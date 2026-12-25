@@ -74,6 +74,7 @@
           speed: 110,
           wingPhase: i * 0.85,
           wingSpeed: 9.5 + (i % 3) * 0.7,
+          glideBlend: 0,
           stamina: 100,
           active: true,
           hitFlash: 0,
@@ -176,6 +177,7 @@
       const maxTurn = 2.9 * dt;
       leader.angle = normalizeAngle(leader.angle + clamp(angleDiff, -maxTurn, maxTurn));
       leader.speed += (targetSpeed - leader.speed) * Math.min(1, dt * 3.5);
+      leader.glideBlend += ((Math.abs(angleDiff) < 0.08 && leader.speed > 105 ? 1 : 0) - leader.glideBlend) * Math.min(1, dt * 2.4);
 
       const leaderWind = this._sampleWind(level, leader.x, leader.y);
       leader.vx = Math.cos(leader.angle) * leader.speed + leaderWind.wx;
@@ -185,7 +187,8 @@
       leader.y = clamp(leader.y + leader.vy * dt, 78, 675);
 
       // Wing flapping accelerates when turning or flying faster
-      leader.wingPhase += (leader.wingSpeed + Math.abs(angleDiff) * 3.0) * dt;
+      const flightCadence = leader.wingSpeed * (1 - leader.glideBlend * 0.72) + Math.abs(angleDiff) * 3.0;
+      leader.wingPhase += flightCadence * dt;
       leader.trail.push({ x: leader.x, y: leader.y });
       if (leader.trail.length > 18) leader.trail.shift();
 
@@ -239,7 +242,8 @@
         const bDiff = normalizeAngle(targetBirdAngle - bird.angle);
         bird.angle = normalizeAngle(bird.angle + clamp(bDiff, -4.5 * dt, 4.5 * dt));
 
-        bird.wingPhase += bird.wingSpeed * dt;
+        bird.glideBlend += ((spd > 95 && Math.abs(bDiff) < 0.12 ? 1 : 0) - bird.glideBlend) * Math.min(1, dt * 2.8);
+        bird.wingPhase += bird.wingSpeed * (1 - bird.glideBlend * 0.68) * dt;
         bird.trail.push({ x: bird.x, y: bird.y });
         if (bird.trail.length > 12) bird.trail.shift();
       }
