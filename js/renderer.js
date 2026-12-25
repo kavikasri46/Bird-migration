@@ -832,9 +832,11 @@
         ctx.fill();
         ctx.stroke();
 
-        ctx.fillStyle = '#ffffff';
+        ctx.fillStyle = '#fff3a6';
         ctx.beginPath();
-        ctx.arc(0, 0, 5, 0, Math.PI * 2);
+        ctx.moveTo(0, -7);
+        ctx.quadraticCurveTo(8, -2, 0, 7);
+        ctx.quadraticCurveTo(-8, -2, 0, -7);
         ctx.fill();
         ctx.restore();
       }
