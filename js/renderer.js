@@ -1366,6 +1366,19 @@
           drawWing(1, 26, 24, wingColor, '#f7f0e2', 'pointed');
           drawWing(-1, 24, 22, wingColor, '#f7f0e2', 'pointed');
           drawBody(12, 5.2);
+          // Arctic tern: sharpened cheek, swept crown and flight-scored tail
+          ctx.strokeStyle = 'rgba(38, 49, 54, 0.82)';
+          ctx.lineWidth = 1.15;
+          ctx.beginPath();
+          ctx.moveTo(1, -5);
+          ctx.quadraticCurveTo(7, -9, 13, -5);
+          ctx.stroke();
+          ctx.fillStyle = species.accent;
+          ctx.beginPath();
+          ctx.moveTo(4, -5.5);
+          ctx.quadraticCurveTo(8, -12, 13, -6);
+          ctx.quadraticCurveTo(9, -7.5, 4, -5.5);
+          ctx.fill();
           ctx.fillStyle = '#202a30';
           ctx.beginPath();
           ctx.ellipse(6, -3.6, 4, 2.8, 0, Math.PI, Math.PI * 2);
