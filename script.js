@@ -526,6 +526,10 @@
   }
 
   function initialize() {
+    if (!window.requestAnimationFrame || typeof canvas.getContext !== 'function') {
+      console.error('Bird Migration: required browser animation or canvas capabilities are unavailable.');
+      return;
+    }
     renderer.resize();
     state.settings = state.save.settings;
     state.selectedSpecies = BirdCatalog.getSpecies(state.settings.selectedSpecies).id;
@@ -538,6 +542,9 @@
     refreshLevelCards();
     createBirdSelectionCards();
     bindEvents();
+    window.addEventListener('visibilitychange', () => {
+      if (document.hidden && state.screen === 'gameplay') pauseGame();
+    });
     showScreen('menu');
     requestAnimationFrame(frame);
   }
