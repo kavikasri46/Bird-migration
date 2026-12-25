@@ -717,6 +717,19 @@ html, body {
   text-align: center;
 }
 
+.gameover-route-mark {
+  width: 64px;
+  height: 64px;
+  display: grid;
+  place-items: center;
+  margin: 12px auto 4px;
+  border-radius: 50%;
+  color: #fff;
+  font-size: 2.2rem;
+  background: radial-gradient(circle at 35% 30%, #e18a79, #9e4549);
+  box-shadow: 0 12px 28px rgba(158,69,73,0.28);
+}
+
 .victory-glow {
   border-color: rgba(255,224,138,0.78);
   box-shadow: 0 24px 64px rgba(240, 165, 43, 0.28), 0 0 0 5px rgba(255,214,112,0.12), var(--shadow-lg);
