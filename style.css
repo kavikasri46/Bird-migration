@@ -169,6 +169,26 @@ html, body {
   box-shadow: 0 30px 90px rgba(15, 36, 34, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.13);
 }
 
+.menu-card::after {
+  content: "";
+  position: absolute;
+  inset: 12px;
+  border: 1px solid rgba(235, 211, 153, 0.09);
+  border-radius: calc(var(--radius-lg) - 8px);
+  pointer-events: none;
+}
+
+.menu-actions .btn {
+  backdrop-filter: blur(8px);
+  letter-spacing: 0.025em;
+}
+
+.menu-actions .btn-primary {
+  background: linear-gradient(135deg, #e6c36f, #c98c43);
+  color: #20352f;
+  box-shadow: 0 12px 28px rgba(201,140,67,0.28);
+}
+
 .menu-card::before {
   content: "";
   position: absolute;
