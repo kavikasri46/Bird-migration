@@ -642,6 +642,18 @@
       ctx.fillStyle = ocean;
       ctx.fillRect(500, 455, WORLD_W - 500, WORLD_H - 455);
 
+      // Tropical ocean: slow turquoise glints and rolling foam.
+      ctx.strokeStyle = 'rgba(159, 233, 220, 0.38)';
+      ctx.lineWidth = 2;
+      for (let i = 0; i < 18; i++) {
+        const y = 480 + i * 13;
+        const x = 530 + ((i * 83 + time * (18 + i % 4 * 3)) % 650);
+        ctx.beginPath();
+        ctx.moveTo(x, y);
+        ctx.quadraticCurveTo(x + 24, y - 3, x + 52, y);
+        ctx.stroke();
+      }
+
       ctx.fillStyle = '#6f6157';
       ctx.beginPath();
       ctx.moveTo(835, 498);
