@@ -441,6 +441,20 @@ html, body {
   gap: 18px;
 }
 
+.levels-grid .level-card {
+  border: 1px solid rgba(42,78,68,0.18);
+  box-shadow: 0 12px 30px rgba(27,53,47,0.16);
+  background: linear-gradient(155deg, rgba(255,255,255,0.94), rgba(238,242,226,0.9));
+}
+
+.levels-grid .level-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(135deg, rgba(255,255,255,0.18), transparent 38%);
+}
+
 .level-card {
   background: rgba(255, 255, 255, 0.85);
   border: 1px solid rgba(24, 43, 58, 0.1);
