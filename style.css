@@ -718,7 +718,21 @@ html, body {
 }
 
 .victory-glow {
-  box-shadow: 0 24px 64px rgba(240, 165, 43, 0.28), var(--shadow-lg);
+  border-color: rgba(255,224,138,0.78);
+  box-shadow: 0 24px 64px rgba(240, 165, 43, 0.28), 0 0 0 5px rgba(255,214,112,0.12), var(--shadow-lg);
+}
+
+.victory-ribbon {
+  margin: 12px auto;
+  display: inline-block;
+  color: #fff9dc;
+  background: linear-gradient(90deg, #bd8237, #e5b85e, #bd8237);
+  border-radius: 999px;
+  padding: 7px 16px;
+  font-size: 0.72rem;
+  font-weight: 900;
+  letter-spacing: 0.14em;
+  box-shadow: 0 8px 22px rgba(185,130,55,0.28);
 }
 
 .result-sub {
