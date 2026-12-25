@@ -364,6 +364,17 @@
       ctx.closePath();
       ctx.fill();
 
+      // Mountain phase: animated glints make snow faces read as polished facets.
+      ctx.fillStyle = 'rgba(255,255,255,0.48)';
+      for (let i = 0; i < 5; i++) {
+        const pulse = 0.35 + 0.65 * (0.5 + 0.5 * Math.sin(time * 1.2 + i * 1.7));
+        ctx.globalAlpha = pulse;
+        ctx.beginPath();
+        ctx.arc(150 + i * 215, 316 + (i % 2) * 28, 2.2, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      ctx.globalAlpha = 1;
+
       // Low mist separates the distant ridges from the forested valley.
       const haze = ctx.createLinearGradient(0, 370, 0, 555);
       haze.addColorStop(0, 'rgba(229, 241, 231, 0)');
