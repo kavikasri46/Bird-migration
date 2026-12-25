@@ -468,7 +468,10 @@
         }
       }
     });
-    window.addEventListener('resize', () => renderer.resize());
+    window.addEventListener('resize', () => {
+      renderer.resize();
+      document.documentElement.style.setProperty('--viewport-compact', window.innerHeight < 620 ? '1' : '0');
+    });
   }
 
   function updateGame(dt) {

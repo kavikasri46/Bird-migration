@@ -101,6 +101,16 @@ html, body {
   opacity: 1;
 }
 
+.screen-overlay {
+  transition: padding 0.2s ease, background 0.2s ease;
+}
+
+@media (max-height: 620px) {
+  .screen-overlay { padding: 8px; }
+  .menu-card { padding-top: 22px; padding-bottom: 18px; }
+  .modal-card { max-height: calc(100vh - 16px); overflow-y: auto; }
+}
+
 /* =========================================================
    OVERLAY SCREENS & GLASS PANELS
    ========================================================= */
