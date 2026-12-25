@@ -734,6 +734,18 @@
       ctx.strokeStyle = theme === 'dusk' ? 'rgba(255, 240, 220, 0.28)' : 'rgba(255, 255, 255, 0.35)';
       ctx.lineWidth = 1.6;
       ctx.lineCap = 'round';
+      if (theme === 'dusk' || theme === 'coast') {
+        ctx.strokeStyle = 'rgba(190, 220, 232, 0.34)';
+        ctx.lineWidth = 1.2;
+        for (let i = 0; i < 28; i++) {
+          const rx = (i * 197 + performance.now() * 0.08) % (WORLD_W + 80) - 40;
+          const ry = 70 + (i * 83) % 580;
+          ctx.beginPath();
+          ctx.moveTo(rx, ry);
+          ctx.lineTo(rx - 7, ry + 18);
+          ctx.stroke();
+        }
+      }
       for (const p of this.windParticles) {
         ctx.globalAlpha = p.alpha;
         ctx.beginPath();
