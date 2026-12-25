@@ -16,7 +16,8 @@
       feather: '#d8d1c3',
       accent: '#a34238',
       beak: '#c84338',
-      eye: '#1e2529'
+      eye: '#1e2529',
+      wingTip: '#dcecff'
     },
     {
       id: 'flamingo',
@@ -29,7 +30,8 @@
       feather: '#f5b5a4',
       accent: '#ffd0bd',
       beak: '#f0d7b4',
-      eye: '#332a28'
+      eye: '#332a28',
+      wingTip: '#f58d82'
     },
     {
       id: 'blue-jay',
@@ -42,7 +44,8 @@
       feather: '#9dc8dc',
       accent: '#202e38',
       beak: '#343a3a',
-      eye: '#18242a'
+      eye: '#18242a',
+      wingTip: '#71bfe8'
     },
     {
       id: 'golden-eagle',
@@ -55,7 +58,8 @@
       feather: '#c08b4d',
       accent: '#e4b85e',
       beak: '#e0b54c',
-      eye: '#d5a82f'
+      eye: '#d5a82f',
+      wingTip: '#76543a'
     },
     {
       id: 'snowy-owl',
@@ -68,7 +72,8 @@
       feather: '#7d8584',
       accent: '#d2ad54',
       beak: '#75644a',
-      eye: '#d3a82c'
+      eye: '#d3a82c',
+      wingTip: '#f7f4df'
     },
     {
       id: 'white-stork',
@@ -81,7 +86,8 @@
       feather: '#d2cfc5',
       accent: '#b8413d',
       beak: '#c9473d',
-      eye: '#242626'
+      eye: '#242626',
+      wingTip: '#1d292d'
     }
   ];
 
