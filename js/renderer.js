@@ -1140,6 +1140,11 @@
         ctx.quadraticCurveTo(-span * 0.38, -length * 0.08, -span * 0.17, 2);
         ctx.closePath();
         ctx.fill();
+        ctx.fillStyle = species.wingTip || detail;
+        ctx.globalAlpha = 0.72;
+        ctx.beginPath();
+        ctx.ellipse(-span * 0.82, -length * 0.69, 2.2 + Math.abs(flap) * 0.7, 1.1, -0.35, 0, Math.PI * 2);
+        ctx.fill();
         ctx.strokeStyle = detail;
         ctx.lineWidth = 0.9;
         ctx.globalAlpha = 0.75;
